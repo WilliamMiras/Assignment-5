@@ -17,5 +17,14 @@ function fancify() {
 
 function moo() {
 	var text = document.getElementById("text");
-	text.value = text.value.toUpperCase();
+	var str = text.value.toUpperCase();
+
+	// split into sentences; every piece except the last one ended with a "."
+	var sentences = str.split(".");
+	for (var i = 0; i < sentences.length - 1; i++) {
+		if (sentences[i].trim() !== "") {
+			sentences[i] = sentences[i] + "-Moo";
+		}
+	}
+	text.value = sentences.join(".");
 }
