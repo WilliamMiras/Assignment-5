@@ -18,15 +18,41 @@
   function init() {
     // Note: In this function, we usually want to set up our event handlers
     // for UI elements on the page.
-    document.getElementById("encrypt-it").addEventListener("click", handleClick);
+    document.getElementById("encrypt-it").addEventListener("click", handleEncrypt);
     document.getElementById("reset").addEventListener("click", handleReset);
   }
 
   /**
-   * Called when the "Encrypt It!" button is clicked.
+   * Called when the "Encrypt It!" button is clicked. Encrypts the text in the
+   * input text area with a shift cipher and shows it in the #result paragraph.
    */
-  function handleClick() {
-    console.log("Button clicked!");
+  function handleEncrypt() {
+    let text = document.getElementById("input-text").value;
+    document.getElementById("result").textContent = shiftCipher(text);
+  }
+
+  /**
+   * Returns an encrypted version of the given text, where
+   * each letter is shifted alphabetically ahead by 1 letter,
+   * and 'z' is shifted to 'a' (creating an alphabetical cycle).
+   * Uppercase and lowercase letters are treated the same.
+   * @param {string} text - the text to encrypt
+   * @returns {string} the encrypted text
+   */
+  function shiftCipher(text) {
+    text = text.toLowerCase();
+    let result = "";
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] < "a" || text[i] > "z") {
+        result += text[i];
+      } else if (text[i] === "z") {
+        result += "a";
+      } else { // letter is between 'a' and 'y'
+        let letter = text.charCodeAt(i);
+        result += String.fromCharCode(letter + 1);
+      }
+    }
+    return result;
   }
 
   /**
