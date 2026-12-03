@@ -19,6 +19,7 @@
     // Note: In this function, we usually want to set up our event handlers
     // for UI elements on the page.
     document.getElementById("encrypt-it").addEventListener("click", handleClick);
+    document.getElementById("reset").addEventListener("click", handleReset);
   }
 
   /**
@@ -26,6 +27,13 @@
    */
   function handleClick() {
     console.log("Button clicked!");
+  }
+
+  /**
+   * Called when the "Reset" button is clicked. Clears out the input text area.
+   */
+  function handleReset() {
+    document.getElementById("input-text").value = "";
   }
 
   // Add any other functions in this area (you should not implement your
